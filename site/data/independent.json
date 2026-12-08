@@ -1,0 +1,18 @@
+{
+  "cases": 192,
+  "packets_checked": 576,
+  "gzip_payloads_headers_crc_checked": 576,
+  "summary_recomputed": true,
+  "mutations_rejected": [
+    "person_label",
+    "unknown_person",
+    "wrong_role",
+    "missing_credit",
+    "wrong_language",
+    "duplicate_credit",
+    "raw_size",
+    "gzip_corruption"
+  ],
+  "seconds": 0.0796226249949541,
+  "scope": "Independent packet interpretation and byte/edge arithmetic; Python gzip/zlib is shared compression infrastructure, not an independent compressor."
+}

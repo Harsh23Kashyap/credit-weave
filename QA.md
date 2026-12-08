@@ -1,0 +1,15 @@
+# Scoped application review
+
+Chrome desktop at 1200 pixels and phone at 390 × 844 were used to inspect the opening, selected credit proof, exact packet table, expanded all-edge audit and source/evidence sections. Tested collection 152, the flat reference-format discrepancy on version object-01-ht, and all three format selections. The original flat packet has 42 added edges in the collection and two on that version. Reference and nested retain its single translator credit.
+
+Comparison filters show 97 reference-smaller, 83 nested-smaller and 12 equal contexts. Empty ID search 999 and invalid collection ID 0 were exercised and recovered. Manual collection opening now resets stale filters; singular labels were corrected. Version review advanced to the final declared version and stopped. Keyboard focus had a visible solid outline. Phone document width equaled its 390-pixel viewport; the audit table fitted its 350-pixel content width. Scoped automated scans found zero violations in the tested desktop view and expanded phone audit, with no incomplete results in those first reports. These scans are not a spoken screen-reader audit.
+
+A local failure harness exercised collection HTTP 503, malformed case JSON and index HTTP 503. Each showed a visible error and recovered through Retry. The harness and injected accessibility code are excluded from the release. The normal application has a loading status, empty state and invalid-input message.
+
+The actual flat JSON download equals the saved packet byte for byte. All 72 rows and six columns of its audit CSV were independently checked against source declarations and the specified flat decoder. The gzip link did not produce a saved native download; it was removed. Repository gzip bytes and their measured sizes remain scientific evidence, not a claim of a verified browser export. See DEVIATIONS.md for the first failures and browser-policy boundary.
+
+Manual gaps: actual 200% browser zoom, spoken screen reader, full keyboard journey, OS reduced-motion toggle and exhaustive browser/device coverage. CSS disables smooth scrolling and transitions under reduced motion; automatic review refuses to start if that preference matches, but runtime preference switching was not tested. A third-party browser extension widget was excluded from the application scan.
+
+Visual self-review, not an independent external review: facing source/decoded records and role rows make the provenance task visible. Paper and umber palette replaced the preliminary plum direction. Repeated floating cards and decorative gradients are absent. Source artwork is not used. The introductory result reports the unfavorable compressed endpoint and the fictional-cohort boundary. Phone columns stack without treating the second language tag as actual translated content. A generic connecting stroke is only a visual reading-order cue; the credit text and audit table provide the actual relationship evidence.
+
+Final changed-state screenshots, fresh hosted interaction, deployment artifact comparison and first performance responses are separate evidence. Unavailable performance requests are not scores.

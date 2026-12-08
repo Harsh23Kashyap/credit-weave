@@ -1,0 +1,75 @@
+name: Reproduce and publish Credit Weave
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Two fresh Linux runs and independent checks
+        run: |
+          mkdir -p analysis
+          python3 study/run.py --output results/linux1
+          python3 study/check.py results/linux1
+          python3 study/run.py --output results/linux2
+          python3 study/check.py results/linux2
+          python3 study/controls.py
+      - name: Compare all scientific bytes without discarding differences
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import json
+          original=Path('results/original')
+          files=sorted(p for p in original.rglob('*') if p.is_file())
+          assert len(files)==1345
+          changes=[]
+          repeat_changes=[]
+          for f in files:
+              name=f.relative_to(original)
+              first=Path('results/linux1')/name
+              second=Path('results/linux2')/name
+              if f.read_bytes()!=first.read_bytes(): changes.append(str(name))
+              if first.read_bytes()!=second.read_bytes(): repeat_changes.append(str(name))
+          report={'scientific_files':len(files),'different_from_original':changes,'different_between_new_runs':repeat_changes,'fresh_environment':json.loads(Path('results/linux1-runtime.json').read_text())}
+          Path('analysis/linux-comparison.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          assert not changes and not repeat_changes, 'Compression portability differences retained in artifact'
+          PYTHON
+      - name: Preserve both fresh runs and comparison evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fresh-linux-${{ github.run_attempt }}
+          path: |
+            results/linux1
+            results/linux2
+            results/linux1-runtime.json
+            results/linux2-runtime.json
+            results/linux1-independent.json
+            results/linux2-independent.json
+            analysis/linux-comparison.json
+            analysis/controls.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

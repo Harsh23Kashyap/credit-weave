@@ -1,0 +1,1 @@
+Python standard library only. Run python3 study/run.py --output results/original then python3 study/check.py results/original. Record gzip/zlib versions. Original PDF/renders/contact information are private and excluded from public release.
