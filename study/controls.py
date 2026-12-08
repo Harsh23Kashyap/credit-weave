@@ -19,4 +19,5 @@ for name in ['duplicate_person','empty_person','empty_label','duplicate_version'
  try:validate(c)
  except ValueError:bad.append(name)
  else:raise AssertionError('Invalid source accepted: '+name)
+Path('analysis').mkdir(exist_ok=True)
 report={'analytic_lossless_roundtrips':6,'invalid_sources_rejected':bad};Path('analysis/controls.json').write_text(json.dumps(report,indent=2)+'\n');print(report)
